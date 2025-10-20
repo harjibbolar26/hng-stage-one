@@ -5,7 +5,6 @@ import {
   getSingleStringAnalysis,
   getStringAnalysis,
 } from "../controllers/strings.contoller";
-import { getStringByNaturalLanguage } from "../controllers/naturalLanguage.controller";
 
 const router = express.Router();
 

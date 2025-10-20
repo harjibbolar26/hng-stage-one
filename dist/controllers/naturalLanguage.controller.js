@@ -15,16 +15,13 @@ const getStringByNaturalLanguage = (req, res) => {
     catch (e) {
         return res.status(400).json({ error: e.message });
     }
-    // Apply filters to in-memory database
     let data = (0, strings_services_1.getAllStrings)();
     if (parsedFilters.is_palindrome !== undefined)
         data = data.filter((d) => d.properties.is_palindrome === parsedFilters.is_palindrome);
     if (parsedFilters.word_count !== undefined)
         data = data.filter((d) => d.properties.word_count === parsedFilters.word_count);
-    // Handle min_word_count (e.g., "at least 5 words")
     if (parsedFilters.min_word_count !== undefined)
         data = data.filter((d) => d.properties.word_count >= parsedFilters.min_word_count);
-    // Handle max_word_count (e.g., "not more than 10 words")
     if (parsedFilters.max_word_count !== undefined)
         data = data.filter((d) => d.properties.word_count <= parsedFilters.max_word_count);
     if (parsedFilters.min_length !== undefined)

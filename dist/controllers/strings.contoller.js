@@ -18,8 +18,6 @@ const getStringAnalysis = (req, res) => {
         });
     }
     return res.status(201).json({
-        // success: true,
-        // message: "String analysis created successfully",
         data,
     });
 };

@@ -9,18 +9,15 @@ const parseNaturalLanguage = (query) => {
     const lower = query.toLowerCase().trim();
     const doc = (0, compromise_1.default)(lower);
     const filters = {};
-    // --- Palindrome-related phrases ---
     if (doc.has("palindromic") || doc.has("palindrome")) {
         filters.is_palindrome = true;
     }
-    // --- Word count patterns ---
     if (doc.has("single word") || doc.has("one word"))
         filters.word_count = 1;
     if (doc.has("two words") || doc.has("double word"))
         filters.word_count = 2;
     if (doc.has("three words"))
         filters.word_count = 3;
-    // --- Length phrases ---
     const rawNum = doc.numbers().get(0);
     let num;
     if (typeof rawNum === "number") {
@@ -36,7 +33,6 @@ const parseNaturalLanguage = (query) => {
         num = parseInt(rawNum, 10);
     }
     if (num !== undefined) {
-        // CHECK "NOT MORE THAN" FIRST (before checking "more than")
         if (lower.includes("no more than") ||
             lower.includes("not more than")) {
             if (lower.includes("word")) {
@@ -73,16 +69,13 @@ const parseNaturalLanguage = (query) => {
             }
         }
     }
-    // --- Character containment ---
     const letterMatch = lower.match(/letter (\w)/);
     if (letterMatch) {
         filters.contains_character = letterMatch[1];
     }
-    // --- First vowel heuristic ---
     if (lower.includes("first vowel")) {
         filters.contains_character = "a";
     }
-    // --- Sanity check ---
     if (Object.keys(filters).length === 0) {
         throw new Error("Unable to parse query");
     }

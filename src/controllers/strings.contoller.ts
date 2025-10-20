@@ -24,8 +24,6 @@ export const getStringAnalysis = (req: Request, res: Response) => {
   }
 
   return res.status(201).json({
-    // success: true,
-    // message: "String analysis created successfully",
     data,
   });
 };
